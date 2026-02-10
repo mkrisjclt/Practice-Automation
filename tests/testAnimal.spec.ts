@@ -1,0 +1,18 @@
+import { test, expect } from "@playwright/test";
+import { Animal } from "../classes/animal";
+import { Dog } from "../classes/dog";
+
+test.describe("Animal Class Tests", () => {
+  test("should create an instance of Animal", () => {
+    const cat = new Animal("Garfield", "Cat", 4);
+    expect(cat.name).toBe("Garfield");
+    expect(cat.species).toBe("Cat");
+    expect(cat.makeSound()).toBe("Garfield makes a sound.");
+    expect(cat.getLegs()).toBe(4);
+  });
+
+  test("should test dog barking", () => {
+    const dog = new Dog("Buddy", "Dog", 4);
+    expect(dog.bark()).toBe("Buddy barks! Woof!");
+  });
+});
