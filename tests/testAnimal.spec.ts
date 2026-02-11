@@ -19,6 +19,10 @@ test.describe("Animal Class Tests", () => {
   test("should create an instance of a mouse", () => {
     const mouse = new Animal("Jerry", "mouse", 4)
     expect(mouse.name).toBe("Jerry");
+    expect(mouse.species).toBe("Cat");
+    expect(mouse.makeSound()).toBe("Jerry makes a sound.");
+    expect(mouse.getLegs()).toBe(4);
+    expect(mouse.secretMethod()).toBe('This is a secret method that cannot be accessed outside the class.')
   });
 
 });

@@ -26,7 +26,7 @@ export class Animal {
         return `${this.name} is a ${this.species}.`;
     }
 
-    private secretMethod(): string {
+    secretMethod(): string {
         return "This is a secret method that cannot be accessed outside the class.";
     }
 }
