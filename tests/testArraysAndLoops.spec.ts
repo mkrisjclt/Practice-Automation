@@ -141,9 +141,15 @@ test.describe("Array Declaration Examples", () => {
         const arrayExample = new ArrayExamples();
         
         expect(arrayExample.numbers).toEqual([1, 2, 3, 4, 5]);
+        console.log(arrayExample.numbers);
         expect(arrayExample.fruits).toEqual(["apple", "banana", "orange", "grape"]);
+        console.log(arrayExample.fruits);
         expect(arrayExample.colors).toEqual(["red", "green", "blue"]);
+        console.log(arrayExample.colors);
         expect(arrayExample.emptyArray).toEqual([]);
+        console.log(arrayExample.emptyArray);
+        expect(arrayExample.repeatedValues).toEqual([0, 0, 0, 0, 0]);
+         console.log(arrayExample.repeatedValues);
     });
 
     test("create array with repeated values", () => {
@@ -161,5 +167,30 @@ test.describe("Array Declaration Examples", () => {
         expect(arrayExample.mixed.length).toBe(4);
         expect(arrayExample.mixed[0]).toBe("hello");
         expect(arrayExample.mixed[1]).toBe(42);
+    });
+
+    //Problem 1.3
+    test("while loop counting and multiplying", () => {
+        let count = 1;
+        while (count <= 5) {
+            const result = count * 2;
+            console.log(`${result}`);
+            count++;
+        }
+        expect(true).toBe(true);
+    });
+
+    //Problem 4.3
+    test("loop 1-20 with continue and break", () => {
+        for (let i = 1; i <= 20; i++) {
+            if (i % 3 === 0) {
+                continue;
+            }
+            if (i > 15) {
+                break;
+            }
+            console.log(i);
+        }
+        expect(true).toBe(true);
     });
 });

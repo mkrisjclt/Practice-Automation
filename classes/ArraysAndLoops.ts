@@ -38,13 +38,13 @@ export function demonstrateForLoop(): void {
     console.log("--- FOR LOOP ---");
     
     // Basic for loop
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i <= 5; i++) {
         console.log(`Iteration ${i}`);
     }
 
     // For loop with array access
     const fruits = ["apple", "banana", "orange"];
-    for (let i = 0; i < fruits.length; i++) {
+    for (let i = 1; i <= fruits.length; i++) {
         console.log(`Fruit ${i}: ${fruits[i]}`);
     }
 
@@ -317,6 +317,16 @@ export function demonstrateBreakAndContinue(): void {
         if (i === 2) {
             console.log("Skipping i = 2");
             continue; // Skips this iteration
+        }
+        console.log(`i = ${i}`);
+    }
+
+    // CONTINUE - skips to next iteration
+    console.log("Using Return:");
+    for (let i = 0; i < 5; i++) {
+        if (i === 2) {
+            console.log("Return i = 2");
+            return; // Skips this iteration
         }
         console.log(`i = ${i}`);
     }
