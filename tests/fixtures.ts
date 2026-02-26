@@ -1,0 +1,14 @@
+import { test as base } from '@playwright/test';
+import { Pages } from '../pages/pages';
+
+type MyFixtures = {
+  pages: Pages;
+};
+export const test = base.extend<MyFixtures>({
+  pages: async ({ page }, use) => {
+    await use(new Pages(page));
+  },
+});
+
+
+export const expect = test.expect;
