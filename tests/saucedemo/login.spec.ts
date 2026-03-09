@@ -1,3 +1,4 @@
+import { LoginPage } from "../../pages/loginPom.page";
 import { test, expect } from "../fixtures";
 
 test("Login without page objects", async ({ page }) => {
@@ -35,3 +36,20 @@ test("Login with invalid credentials", async ({ pages, page }) => {
     ),
   ).toBeVisible();
 });
+
+// #region POM tests
+test('Negative test', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
+  await loginPage.login('wronguser', 'wrongpass');
+  const error = await loginPage.getErrorMessage();
+  expect(error).toContain('Epic sadface: Username and password do not match any user in this service');
+});
+
+// #region POM tests
+test('Positive test', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+  await loginPage.goto();
+  await loginPage.login('standard_user', 'secret_sauce');
+});
+// #endregion
