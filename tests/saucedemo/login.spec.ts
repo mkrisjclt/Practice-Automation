@@ -1,5 +1,5 @@
 import { LoginPage } from "../../pages/loginPom.page";
-import { test, expect } from "../fixtures";
+import { test, expect } from "../../classes/fixtures";
 
 test("Login without page objects", async ({ page }) => {
   await page.goto("https://www.saucedemo.com/");
