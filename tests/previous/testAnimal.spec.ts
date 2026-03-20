@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { Animal } from "../classes/animal";
-import { Dog } from "../classes/dog";
+import { Animal } from "../../classes/animal";
+import { Dog } from "../../classes/dog";
 
 test.describe("Animal Class Tests", () => {
   test("should create an instance of Animal", () => {

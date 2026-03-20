@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { IVehicle } from "../interfaces/IVehicle";
-import { Car, Bicycle, operateVehicle } from "../classes/vehicle";
+import { IVehicle } from "../../interfaces/IVehicle";
+import { Car, Bicycle, operateVehicle } from "../../classes/vehicle";
 
 test.describe("Vehicle Interface Abstraction Tests", () => {
   test("should create a Car instance implementing IVehicle", () => {

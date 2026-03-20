@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { Calculator } from "../classes/calculator";
+import { Calculator } from "../../classes/calculator";
 
 test.describe("Calculator Test", () => {
   test("Add two numbers", () => {

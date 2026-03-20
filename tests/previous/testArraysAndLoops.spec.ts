@@ -15,7 +15,7 @@ import {
     demonstrateNestedLoops,
     demonstrateBreakAndContinue,
     StudentGrades
-} from "../classes/ArraysAndLoops";
+} from "../../classes/ArraysAndLoops";
 
 test.describe("Arrays and Loops Examples", () => {
     
