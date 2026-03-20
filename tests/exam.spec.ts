@@ -170,8 +170,9 @@ for (const sub of subjects) {
     const input = page.locator('#subjectsInput');
     await input.click();
     await input.pressSequentially(sub);
-    await page.waitForSelector('.subjects-auto-complete__menu');
-    await page.keyboard.press('Enter');   
+    await page.locator(`div[id^="react-select-2-option"]:has-text("${sub}")`).click();
+    await page.waitForTimeout(300);  // slower pacing if needed
+
 }
 
 //hobbies
@@ -183,6 +184,7 @@ const hobbies = [
 
 for (const hobby of hobbies) {
     await page.click(`label[for='${hobby}']`);
+    await page.waitForTimeout(500);
 }
 
 //file upload
@@ -210,4 +212,10 @@ const submit=page.locator('#submit');
 await submit.click();
 const submitform= page.locator("//div[@class='modal-title h4']");
 await expect(submitform).toBeVisible()
-})
+
+
+const closepage = page.locator('#closeLargeModal');
+await closepage.scrollIntoViewIfNeeded();
+await closepage.click({ timeout: 10000 });
+
+});
