@@ -210,12 +210,37 @@ await page.keyboard.press('Enter');
 //Submit
 const submit=page.locator('#submit');
 await submit.click();
-const submitform= page.locator("//div[@class='modal-title h4']");
-await expect(submitform).toBeVisible()
+const modal = page.locator('.modal-content');
+await expect(modal).toBeVisible();
+``
 
+
+// Assert form
+await page.waitForSelector('.modal-content');
+
+await expect(page.locator('//td[text()="Student Name"]/following-sibling::td'))
+  .toHaveText('Sample Surname');
+await expect(page.locator('//td[text()="Student Email"]/following-sibling::td'))
+  .toHaveText('Sample@sample.com');
+await expect(page.locator('//td[text()="Gender"]/following-sibling::td'))
+  .toHaveText('Female');
+await expect(page.locator('//td[text()="Mobile"]/following-sibling::td'))
+  .toHaveText('9123456789');
+await expect(page.locator('//td[text()="Date of Birth"]/following-sibling::td'))
+  .toHaveText('20 March,1995');
+await expect(page.locator('//td[text()="Subjects"]/following-sibling::td'))
+  .toHaveText('Maths, Physics, Chemistry');
+await expect(page.locator('//td[text()="Hobbies"]/following-sibling::td'))
+  .toHaveText('Sports, Reading, Music');
+await expect(page.locator('//td[text()="Picture"]/following-sibling::td'))
+  .toHaveText('Mochi.png');
+await expect(page.locator('//td[text()="Address"]/following-sibling::td'))
+  .toHaveText('House 123, city1, country1');
+await expect(page.locator('//td[text()="State and City"]/following-sibling::td'))
+  .toHaveText('NCR Delhi');
 
 const closepage = page.locator('#closeLargeModal');
 await closepage.scrollIntoViewIfNeeded();
-await closepage.click({ timeout: 10000 });
+await closepage.click({ timeout: 10000 }); //there is error on demoqa.com on page closing
 
 });
