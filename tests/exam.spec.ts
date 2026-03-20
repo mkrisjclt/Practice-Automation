@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import path from 'path';
 
 test('Main Page', async ({ page }) => {
   await page.goto('https://demoqa.com/'); 
@@ -147,7 +148,7 @@ await expect(formname).toBeVisible()
 //TextBox details
 const firstName=page.locator("//input[@id='firstName']");
 await firstName.fill("Sample");
-const lastName=page.locator("//input[@id='firstName']");
+const lastName=page.locator("//input[@id='lastName']");
 await lastName.fill("Surname");
 const email=page.locator("//input[@id='userEmail']");
 await email.fill("Sample@sample.com");
@@ -164,10 +165,15 @@ await page.keyboard.press('Enter');
 
 //subjects
 const subjects = ['Maths', 'Physics', 'Chemistry'];
+
 for (const sub of subjects) {
-    await page.locator('#subjectsInput').fill(sub);
-    await page.keyboard.press('Enter');
+    const input = page.locator('#subjectsInput');
+    await input.click();
+    await input.pressSequentially(sub);
+    await page.waitForSelector('.subjects-auto-complete__menu');
+    await page.keyboard.press('Enter');   
 }
+
 //hobbies
 const hobbies = [
     "hobbies-checkbox-1",  // Sports
@@ -179,11 +185,29 @@ for (const hobby of hobbies) {
     await page.click(`label[for='${hobby}']`);
 }
 
+//file upload
+const filepath= path.join(__dirname,'./Mochi.png');
 
 const upload = page.locator('#uploadPicture');
-await upload.setInputFiles('C:\Users\MCCadorna\Documents\mochi.png');
+
+await upload.setInputFiles(filepath);
 
 const currentAdd=page.locator("//textarea[@id='currentAddress']");
 await currentAdd.fill("House 123, city1, country1");
 
+//State and City
+const state=page.locator("//input[@id='react-select-3-input']");
+await state.pressSequentially('NCR'); 
+await page.keyboard.press('Enter');
+
+
+const city=page.locator("//input[@id='react-select-4-input']");
+await city.pressSequentially('Delhi'); 
+await page.keyboard.press('Enter'); 
+
+//Submit
+const submit=page.locator('#submit');
+await submit.click();
+const submitform= page.locator("//div[@class='modal-title h4']");
+await expect(submitform).toBeVisible()
 })
