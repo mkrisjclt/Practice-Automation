@@ -1,43 +1,27 @@
 import { test, expect } from '@playwright/test';
+import { MainPage } from '../pages/MainPage';
+import { TextBoxPage } from '../pages/TextBoxPage';
 import path from 'path';
 
 test('Main Page', async ({ page }) => {
-  await page.goto('https://demoqa.com/'); 
-const maintitle=page.locator("//img[contains(@src, 'Toolsqa')]");
-//Go to Elements
-const elementspage=page.locator("//a[contains(@href, '/elements')]");
-await elementspage.waitFor({state: 'visible'});
-await elementspage.click();
+ 
+const mainPage = new MainPage(page);
+  const textBoxPage = new TextBoxPage(page);
 
-//Go to Textbox
-const textbox= page.locator("//a[contains(@class,'router-link') and @href='/text-box']");
-await textbox.waitFor({state: 'visible'});
-await textbox.click();
+  await mainPage.goto();
+  await mainPage.openElementsPage();
 
-//TextBox details
-const fullname=page.locator("//input[@id='userName']");
-await fullname.fill("Sample Name");
-const email=page.locator("//input[@id='userEmail']");
-await email.fill("Sample@sample.com");
-const currentAdd=page.locator("//textarea[@id='currentAddress']");
-await currentAdd.fill("House 123, city1, country1");
-const permanentAdd=page.locator("//textarea[@id='permanentAddress']");
-await permanentAdd.fill("House 234, city2, country2");
-//submit
-const submit=page.locator("//button[@class='btn btn-primary']");
-await submit.click();
+  await textBoxPage.openTextBoxPage();
 
-//Confirm output box and fields after submit
-const outputBox = page.locator("//div[@id='output']//div[contains(@class,'border')]");
-await expect(outputBox).toBeVisible();
-const fullnameresult= page.locator("//div[@id='userName-wrapper']");
-const emailresult= page.locator("//div[@id='userEmail-wrapper']");
-const currentAddresult= page.locator("//div[@id='currentAddress-wrapper']");
-const permanentAddresult= page.locator("//div[@id='permanentAddress-wrapper']");
-await expect(fullnameresult).toBeVisible();
-await expect(emailresult).toBeVisible();
-await expect(currentAddresult).toBeVisible();
-await expect(permanentAddresult).toBeVisible();
+  await textBoxPage.fillForm(
+    "Sample Name",
+    "Sample@sample.com",
+    "House 123, city1, country1",
+    "House 234, city2, country2"
+  );
+
+  await textBoxPage.verifyOutputVisible();
+
 });
 
 //Go to checkbox page
